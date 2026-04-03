@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badu Cocina</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #03080f;
+    --surface: #06111e;
+    --card: #071828;
+    --blue-1: #0057ff;
+    --blue-2: #1a8cff;
+    --blue-3: #4db8ff;
+    --blue-4: #99d6ff;
+    --blue-5: #cceeff;
+    --text: #e0f0ff;
+    --muted: #5a7fa0;
+    --accent: #00aaff;
+    --flash: #55ccff;
+    --border: rgba(0, 120, 255, 0.2);
+    --border-hot: rgba(0, 170, 255, 0.6);
+    --glow: 0 0 20px rgba(0, 150, 255, 0.3);
+    --glow-hot: 0 0 30px rgba(0, 170, 255, 0.5);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(0, 80, 200, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(0, 120, 255, 0.08) 0%, transparent 60%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(0, 80, 180, 0.04) 39px,
+        rgba(0, 80, 180, 0.04) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(0, 80, 180, 0.04) 39px,
+        rgba(0, 80, 180, 0.04) 40px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: slideDown 0.6s ease both;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 96px);
+    letter-spacing: 4px;
+    line-height: 0.9;
+    color: var(--text);
+    text-shadow:
+      0 0 40px rgba(0, 150, 255, 0.6),
+      0 0 80px rgba(0, 100, 200, 0.3);
+  }
+  .logo em {
+    font-style: normal;
+    color: var(--accent);
+    text-shadow:
+      0 0 20px rgba(0, 200, 255, 0.9),
+      0 0 60px rgba(0, 150, 255, 0.5),
+      0 0 100px rgba(0, 100, 200, 0.3);
+  }
+
+  .tagline {
+    margin-top: 0.5rem;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .header-line {
+    margin: 1.5rem auto 0;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    background: rgba(0, 20, 50, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 5px;
+    animation: fadeIn 0.6s 0.2s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,150,255,0.15), rgba(0,80,200,0.1));
+    opacity: 0;
+    transition: opacity 0.25s;
+    border-radius: 10px;
+  }
+  .tab-btn:hover { color: var(--blue-3); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(0,100,230,0.3), rgba(0,60,180,0.2));
+    color: var(--flash);
+    border: 1px solid rgba(0, 170, 255, 0.4);
+    box-shadow: 0 0 16px rgba(0,150,255,0.25), inset 0 1px 0 rgba(255,255,255,0.05);
+    text-shadow: 0 0 12px rgba(0,200,255,0.6);
+  }
+
+  /* QTY BAR */
+  .qty-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    background: rgba(0, 20, 50, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    animation: fadeIn 0.6s 0.3s ease both;
+  }
+
+  .qty-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qty-btn {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,150,255,0.3);
+    background: rgba(0, 80, 200, 0.15);
+    color: var(--blue-3);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Exo 2', sans-serif;
+    line-height: 1;
+  }
+  .qty-btn:hover {
+    background: rgba(0,130,255,0.3);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0,150,255,0.3);
+    color: var(--flash);
+  }
+  .qty-btn:active { transform: scale(0.93); }
+
+  .qty-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--accent);
+    min-width: 52px;
+    text-align: center;
+    text-shadow: 0 0 16px rgba(0,170,255,0.5);
+    letter-spacing: 1px;
+  }
+
+  .qty-info {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .qty-info strong {
+    display: block;
+    color: var(--blue-3);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* RECIPES LIST — horizontal rows */
+  .recipes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.6s 0.4s ease both;
+  }
+
+  .recipe-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 32px 160px 1fr auto;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .recipe-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--blue-1), var(--accent), var(--blue-3));
+    opacity: 0.35;
+    transition: opacity 0.2s;
+    border-radius: 12px 0 0 12px;
+  }
+  .recipe-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at left, rgba(0,130,255,0.05), transparent 55%);
+    pointer-events: none;
+  }
+
+  .recipe-card:hover {
+    border-color: rgba(0, 170, 255, 0.45);
+    transform: translateX(3px);
+    box-shadow: 0 4px 18px rgba(0,100,220,0.18);
+  }
+  .recipe-card:hover::before { opacity: 1; }
+
+  .recipe-card.selected {
+    border-color: var(--accent);
+    background: rgba(0, 40, 90, 0.6);
+    box-shadow: var(--glow-hot), inset 0 0 20px rgba(0,100,255,0.06);
+    transform: translateX(3px);
+  }
+  .recipe-card.selected::before { opacity: 1; width: 4px; }
+
+  .recipe-icon {
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: saturate(0) brightness(1.4);
+    transition: filter 0.2s;
+    flex-shrink: 0;
+  }
+  .recipe-card:hover .recipe-icon,
+  .recipe-card.selected .recipe-icon { filter: none; }
+
+  .recipe-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .recipe-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .recipe-card.selected .recipe-name { color: var(--flash); text-shadow: 0 0 10px rgba(0,200,255,0.4); }
+
+  .recipe-output-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(0,100,220,0.25);
+    color: var(--blue-3);
+    border: 1px solid rgba(0,130,255,0.3);
+    border-radius: 99px;
+    padding: 1px 7px;
+    width: fit-content;
+  }
+  .recipe-card.selected .recipe-output-pill {
+    background: rgba(0,170,255,0.2);
+    color: var(--flash);
+    border-color: rgba(0,200,255,0.5);
+  }
+
+  .ingr-list {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ingr-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .ingr-bullet {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(0,150,255,0.4);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .recipe-card.selected .ingr-bullet { background: var(--accent); }
+  .ingr-qty {
+    font-weight: 700;
+    color: var(--blue-3);
+    font-size: 13px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .recipe-card.selected .ingr-qty { color: var(--flash); }
+
+  .recipe-cost {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+    flex-shrink: 0;
+    padding-left: 14px;
+    border-left: 1px solid rgba(0,100,200,0.15);
+  }
+  .cost-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cost-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: #4dffb0;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0,255,160,0.3);
+    line-height: 1;
+  }
+  .recipe-card.selected .cost-value { text-shadow: 0 0 16px rgba(0,255,160,0.5); }
+
+  @media (max-width: 600px) {
+    .recipe-card { grid-template-columns: 28px 1fr auto; grid-template-rows: auto auto; }
+    .ingr-list { grid-column: 1 / -1; }
+  }
+
+  /* COOK BUTTON */
+  .cook-wrap {
+    animation: fadeIn 0.6s 0.5s ease both;
+  }
+
+  .cook-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 14px;
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    background: linear-gradient(135deg, #0050c8, #0080ff, #0050c8);
+    background-size: 200% 100%;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0,120,255,0.35), inset 0 1px 0 rgba(255,255,255,0.1);
+    text-shadow: 0 0 16px rgba(100,200,255,0.5);
+  }
+  .cook-btn:not(:disabled):hover {
+    background-position: 100% 0;
+    box-shadow: 0 0 35px rgba(0,150,255,0.55), inset 0 1px 0 rgba(255,255,255,0.15);
+    transform: translateY(-1px);
+  }
+  .cook-btn:not(:disabled):active { transform: scale(0.99) translateY(0); }
+  .cook-btn:disabled {
+    background: rgba(10,30,60,0.6);
+    color: var(--muted);
+    box-shadow: none;
+    cursor: default;
+    letter-spacing: 2px;
+    text-shadow: none;
+  }
+  .cook-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.4s ease;
+  }
+  .cook-btn:not(:disabled):hover::before { left: 160%; }
+
+  /* RESULT */
+  .result-panel {
+    margin-top: 1.25rem;
+    border: 1px solid var(--border-hot);
+    border-radius: 16px;
+    background: rgba(0, 30, 70, 0.5);
+    overflow: hidden;
+    display: none;
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.97) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .result-panel.visible { display: block; }
+
+  .result-header {
+    background: linear-gradient(135deg, rgba(0,80,200,0.3), rgba(0,50,140,0.2));
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(0,150,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .result-recipe-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--flash);
+    text-shadow: 0 0 16px rgba(0,200,255,0.5);
+  }
+  .result-qty-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 4px 14px;
+    border-radius: 99px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 12px rgba(0,170,255,0.4);
+  }
+
+  .result-body {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .result-section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .result-ingr-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .result-ingr-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,60,140,0.2);
+    border: 1px solid rgba(0,100,200,0.2);
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .result-ingr-name { font-size: 14px; color: var(--text); font-weight: 400; }
+  .result-ingr-qty {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(0,170,255,0.4);
+    letter-spacing: 1px;
+  }
+  .result-ingr-cost {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: #4dffb0;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(0,255,160,0.3);
+    margin-left: 8px;
+  }
+
+  .result-total-cost {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(0, 60, 30, 0.25);
+    border: 1px solid rgba(0, 200, 100, 0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .total-cost-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .total-cost-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: #4dffb0;
+    letter-spacing: 1px;
+    text-shadow: 0 0 14px rgba(0,255,160,0.5);
+  }
+
+  .result-arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .arrow-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(0,100,230,0.2);
+    border: 1px solid rgba(0,160,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-size: 20px;
+    box-shadow: 0 0 12px rgba(0,140,255,0.2);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(0,140,255,0.2); }
+    50% { box-shadow: 0 0 20px rgba(0,170,255,0.45); }
+  }
+
+  .result-output {
+    text-align: center;
+  }
+  .output-qty {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--flash);
+    text-shadow:
+      0 0 20px rgba(0,200,255,0.7),
+      0 0 50px rgba(0,150,255,0.35);
+    letter-spacing: 2px;
+    display: block;
+  }
+  .output-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue-3);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .result-footer {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(0,100,200,0.15);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .result-footer span { color: var(--blue-3); font-weight: 600; }
+
+  /* Responsive */
+  @media (max-width: 560px) {
+    .result-body { grid-template-columns: 1fr; gap: 12px; }
+    .result-arrow-col { flex-direction: row; }
+    .arrow-icon { transform: rotate(90deg); }
+    .output-qty { font-size: 48px; }
+  }
+
+  /* ADD RECIPE BUTTON */
+  .add-recipe-btn {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 11px;
+    border-radius: 12px;
+    border: 1px dashed rgba(0,170,255,0.35);
+    background: rgba(0,60,140,0.1);
+    color: var(--blue-3);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .add-recipe-btn:hover {
+    border-color: var(--accent);
+    background: rgba(0,100,200,0.18);
+    color: var(--flash);
+    box-shadow: 0 0 14px rgba(0,150,255,0.15);
+  }
+  .plus-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(0,130,255,0.25);
+    border: 1px solid rgba(0,170,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,5,15,0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+
+  .modal {
+    background: #071828;
+    border: 1px solid rgba(0,150,255,0.35);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 0 60px rgba(0,100,200,0.3);
+    overflow: hidden;
+    animation: popIn 0.25s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn {
+    from { opacity:0; transform:scale(0.94) translateY(10px); }
+    to { opacity:1; transform:scale(1) translateY(0); }
+  }
+
+  .modal-header {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid rgba(0,100,200,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--flash);
+    text-shadow: 0 0 12px rgba(0,200,255,0.4);
+  }
+  .modal-close {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,150,255,0.25);
+    background: rgba(0,80,180,0.15);
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+  .modal-close:hover { background: rgba(0,120,255,0.25); color: var(--text); }
+
+  .modal-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .modal input, .modal select {
+    background: rgba(0,20,50,0.7);
+    border: 1px solid rgba(0,120,255,0.25);
+    border-radius: 9px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  .modal input:focus, .modal select:focus { border-color: var(--accent); box-shadow: 0 0 8px rgba(0,150,255,0.2); }
+  .modal select option { background: #071828; }
+
+  .ingr-editor { display: flex; flex-direction: column; gap: 7px; }
+  .ingr-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 28px;
+    gap: 6px;
+    align-items: center;
+  }
+  .ingr-remove {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(200,50,50,0.3);
+    background: rgba(150,30,30,0.15);
+    color: #ff6b6b;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+  .ingr-remove:hover { background: rgba(200,40,40,0.3); border-color: #ff6b6b; }
+  .add-ingr-btn {
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px dashed rgba(0,150,255,0.3);
+    background: transparent;
+    color: var(--blue-3);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .add-ingr-btn:hover { border-color: var(--accent); color: var(--flash); background: rgba(0,100,200,0.12); }
+
+  .modal-footer {
+    padding: 14px 22px 18px;
+    border-top: 1px solid rgba(0,100,200,0.12);
+    display: flex;
+    gap: 8px;
+  }
+  .btn-save {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #0050c8, #0080ff);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 0 16px rgba(0,120,255,0.3);
+  }
+  .btn-save:hover { box-shadow: 0 0 24px rgba(0,150,255,0.45); transform: translateY(-1px); }
+  .btn-cancel {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,120,255,0.25);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-cancel:hover { border-color: rgba(0,150,255,0.4); color: var(--text); }
+
+  /* PER-RECIPE QTY COLUMN */
+  .recipe-qty-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    padding-left: 14px;
+    border-left: 1px solid rgba(0,100,200,0.15);
+  }
+  .per-recipe-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .per-recipe-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--muted);
+    min-width: 38px;
+    text-align: center;
+    letter-spacing: 1px;
+    transition: color 0.2s, text-shadow 0.2s;
+  }
+  .per-recipe-display.active {
+    color: var(--accent);
+    text-shadow: 0 0 14px rgba(0,170,255,0.5);
+  }
+
+  /* SUMMARY BUTTON */
+  .summary-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 0.5rem;
+    border-radius: 14px;
+    border: 1px solid rgba(0,200,100,0.35);
+    background: rgba(0,60,30,0.2);
+    color: #4dffb0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-shadow: 0 0 12px rgba(0,255,160,0.4);
+    box-shadow: 0 0 16px rgba(0,200,100,0.12);
+  }
+  .summary-btn:hover {
+    background: rgba(0,100,50,0.3);
+    border-color: rgba(0,255,130,0.6);
+    box-shadow: 0 0 28px rgba(0,200,100,0.3);
+    transform: translateY(-1px);
+  }
+  .summary-btn:active { transform: scale(0.99); }
+  .summary-count-badge {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(0,200,100,0.2);
+    color: #4dffb0;
+    border: 1px solid rgba(0,255,130,0.35);
+    border-radius: 99px;
+    padding: 2px 10px;
+    text-shadow: none;
+  }
+
+  /* Override recipe-card grid for new column */
+  .recipe-card {
+    grid-template-columns: 32px 160px 1fr auto !important;
+  }
+
+  @media (max-width: 600px) {
+    .recipe-card { grid-template-columns: 28px 1fr auto !important; grid-template-rows: auto auto; }
+    .ingr-list { grid-column: 1 / -1; }
+    .per-recipe-controls .qty-btn { width: 28px; height: 28px; font-size: 16px; }
+    .per-recipe-display { font-size: 20px; min-width: 28px; }
+  }
+
+  /* custom recipe delete btn */
+  .recipe-delete-btn {
+    position: absolute;
+    top: 8px; right: 10px;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(200,50,50,0.25);
+    background: rgba(120,20,20,0.2);
+    color: #ff6b6b;
+    font-size: 13px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+  .recipe-card:hover .recipe-delete-btn { display: flex; }
+  .recipe-delete-btn:hover { background: rgba(200,40,40,0.4); border-color: #ff6b6b; }
+  .custom-badge {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(0,170,255,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(0,170,255,0.25);
+    border-radius: 99px;
+    padding: 1px 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">Badu <em>Cocina</em></div>
+    <div class="tagline">Generador de recetas explosivas</div>
+    <div class="header-line"></div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('bebidas')">🥤 Bebidas</button>
+    <button class="tab-btn" onclick="switchTab('comidas')">🍽️ Comidas</button>
+  </div>
+
+  <!-- RESUMEN GLOBAL -->
+  <div class="summary-panel" id="summary-panel" style="display:none;">
+    <div class="summary-header">
+      <span class="summary-title">📋 Resumen de compra</span>
+      <button class="summary-close-btn" onclick="closeSummary()">×</button>
+    </div>
+    <div id="summary-body"></div>
+  </div>
+
+  <div class="recipes-grid" id="recipes-grid"></div>
+
+  <button class="add-recipe-btn" onclick="openModal()">
+    <span class="plus-icon">+</span>
+    Añadir nueva receta
+  </button>
+
+  <button class="summary-btn" id="summary-btn" onclick="openSummary()">
+    📋 Ver resumen de compra
+    <span class="summary-count-badge" id="summary-count-badge"></span>
+  </button>
+  </div>
+
+
+
+
+
+</div>
+
+<!-- SUMMARY MODAL -->
+<div class="modal-overlay" id="summary-overlay" onclick="handleSummaryOverlayClick(event)">
+  <div class="modal" style="max-width:580px;">
+    <div class="modal-header">
+      <div class="modal-title">📋 Resumen de compra</div>
+      <button class="modal-close" onclick="closeSummary()">×</button>
+    </div>
+    <div class="modal-body" id="summary-modal-body" style="gap:10px;max-height:60vh;overflow-y:auto;"></div>
+    <div class="modal-footer" style="flex-direction:column;gap:6px;">
+      <div id="summary-total-footer" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+        <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;">Coste total global</span>
+        <span id="summary-grand-total" style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:#4dffb0;letter-spacing:1px;text-shadow:0 0 14px rgba(0,255,160,0.5);">$0</span>
+      </div>
+      <button class="btn-cancel" style="width:100%;" onclick="closeSummary()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Nueva Receta</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field-group">
+          <div class="field-label">Nombre de la receta</div>
+          <input type="text" id="f-name" placeholder="Ej: Super Burger" maxlength="30" />
+        </div>
+        <div class="field-group">
+          <div class="field-label">Categoría</div>
+          <select id="f-tab">
+            <option value="bebidas">🥤 Bebida</option>
+            <option value="comidas">🍽️ Comida</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <div class="field-label">Emoji / Icono</div>
+          <input type="text" id="f-icon" placeholder="🍔" maxlength="2" style="font-size:20px;text-align:center;" />
+        </div>
+        <div class="field-group">
+          <div class="field-label">Producción base (×N)</div>
+          <input type="number" id="f-output" value="10" min="1" max="999" />
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Ingredientes</div>
+        <div class="ingr-editor" id="ingr-editor"></div>
+        <button class="add-ingr-btn" onclick="addIngrRow()">+ Añadir ingrediente</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveRecipe()">Guardar Receta</button>
+    </div>
+  </div>
+</div>
+<script>
+const ICONS = {
+  'agua-coco': '🥥', 'bomba-caribe': '🌴', 'funji-brew': '☕',
+  'vaqui-tea': '🍵', 'yummi': '🍓',
+  'badulin': '🥐', 'ensalada': '🥗', 'star-bacon': '🥓', 'xino-kebab': '🌯'
+};
+
+const BASE_RECIPES = {
+  bebidas: [
+    { id: 'agua-coco',    name: 'Agua de coco',  ingredients: [{ name: 'Agua', qty: 10 }, { name: 'Frutas', qty: 10 }],         output: 10 },
+    { id: 'bomba-caribe', name: 'Bomba caribe',  ingredients: [{ name: 'Agua', qty: 10 }, { name: 'Frutas', qty: 10 }],         output: 10 },
+    { id: 'funji-brew',   name: 'Funji brew',    ingredients: [{ name: 'Chocolate', qty: 10 }, { name: 'Agua', qty: 10 }],      output: 10 },
+    { id: 'vaqui-tea',    name: 'VaquiTea',      ingredients: [{ name: 'Bot. de leche', qty: 10 }, { name: 'Agua', qty: 10 }], output: 10 },
+    { id: 'yummi',        name: 'Yummi salvaje', ingredients: [{ name: 'Agua', qty: 10 }, { name: 'Frutas', qty: 10 }],         output: 10 },
+  ],
+  comidas: [
+    { id: 'badulin',    name: 'Badulín',         ingredients: [{ name: 'Harina', qty: 10 }, { name: 'Azúcar', qty: 10 }],   output: 10 },
+    { id: 'ensalada',   name: 'Ensalada golden', ingredients: [{ name: 'Vegetales', qty: 10 }, { name: 'Frutas', qty: 10 }], output: 10 },
+    { id: 'star-bacon', name: 'Star Bacon',      ingredients: [{ name: 'Carne', qty: 10 }, { name: 'Harina', qty: 10 }],    output: 10 },
+    { id: 'xino-kebab', name: 'Xino Kebab',      ingredients: [{ name: 'Harina', qty: 10 }, { name: 'Carne', qty: 10 }],    output: 10 },
+  ]
+};
+
+function loadCustom() {
+  try { return JSON.parse(localStorage.getItem('badu_custom') || '{"bebidas":[],"comidas":[]}'); }
+  catch { return { bebidas: [], comidas: [] }; }
+}
+function saveCustom(c) { localStorage.setItem('badu_custom', JSON.stringify(c)); }
+
+let custom = loadCustom();
+
+function getList(tab) { return [...BASE_RECIPES[tab], ...custom[tab]]; }
+function getIconFor(r) { return ICONS[r.id] || r.icon || '🍴'; }
+
+let currentTab = 'bebidas';
+
+// Per-recipe quantities: { [id]: number }
+let recipeQty = {};
+
+function getQty(id) { return recipeQty[id] || 0; }
+
+function allRecipes() { return [...getList('bebidas'), ...getList('comidas')]; }
+function getRecipe(id) { return allRecipes().find(r => r.id === id); }
+function isCustom(id) { return custom.bebidas.some(r => r.id === id) || custom.comidas.some(r => r.id === id); }
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && tab === 'bebidas') || (i === 1 && tab === 'comidas'));
+  });
+  renderRecipes();
+  updateSummaryBadge();
+}
+
+function renderRecipes() {
+  const grid = document.getElementById('recipes-grid');
+  const list = getList(currentTab);
+  if (list.length === 0) {
+    grid.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--muted);font-size:14px;letter-spacing:1px;">Sin recetas. ¡Añade una!</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(r => {
+    const q = getQty(r.id);
+    const totalIngr = r.ingredients.reduce((s, i) => s + i.qty * q, 0);
+    const totalCost = totalIngr * 2;
+    const c = isCustom(r.id);
+    const active = q > 0;
+    return `
+    <div class="recipe-card ${active ? 'selected' : ''}">
+      ${c ? `<button class="recipe-delete-btn" onclick="deleteRecipe(event,'${r.id}')">×</button>` : ''}
+      <span class="recipe-icon">${getIconFor(r)}</span>
+      <div class="recipe-info">
+        <div class="recipe-name">${r.name}${c ? '<span class="custom-badge">custom</span>' : ''}</div>
+        <div class="recipe-output-pill">Produce ×${r.output * Math.max(q,1)}</div>
+      </div>
+      <ul class="ingr-list">
+        ${r.ingredients.map(i => `
+          <li class="ingr-item">
+            <span class="ingr-bullet"></span>
+            <span class="ingr-qty">${i.qty * Math.max(q,1)}</span>
+            <span>${i.name}</span>
+          </li>
+        `).join('')}
+      </ul>
+      <div class="recipe-qty-col">
+        <div class="per-recipe-controls">
+          <button class="qty-btn" onclick="changeRecipeQty('${r.id}',-1)">−</button>
+          <div class="per-recipe-display ${active ? 'active' : ''}" id="rqty-${r.id}">${q}</div>
+          <button class="qty-btn" onclick="changeRecipeQty('${r.id}',1)">+</button>
+        </div>
+        <div class="recipe-cost" style="border-left:none;padding-left:0;margin-top:4px;align-items:center;">
+          <span class="cost-label">Coste</span>
+          <span class="cost-value">${active ? '$'+totalCost : '—'}</span>
+        </div>
+      </div>
+    </div>`
+  }).join('');
+}
+
+function changeRecipeQty(id, delta) {
+  const current = getQty(id);
+  const newVal = Math.max(0, Math.min(99, current + delta));
+  recipeQty[id] = newVal;
+  renderRecipes();
+  updateSummaryBadge();
+}
+
+function deleteRecipe(e, id) {
+  e.stopPropagation();
+  custom.bebidas = custom.bebidas.filter(r => r.id !== id);
+  custom.comidas = custom.comidas.filter(r => r.id !== id);
+  saveCustom(custom);
+  delete recipeQty[id];
+  renderRecipes();
+  updateSummaryBadge();
+}
+
+function updateSummaryBadge() {
+  const totalRecipes = Object.values(recipeQty).filter(v => v > 0).length;
+  const badge = document.getElementById('summary-count-badge');
+  if (totalRecipes > 0) {
+    badge.textContent = totalRecipes + ' receta' + (totalRecipes > 1 ? 's' : '');
+    badge.style.display = 'inline-block';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+/* ── SUMMARY MODAL ── */
+function openSummary() {
+  const activeRecipes = allRecipes().filter(r => getQty(r.id) > 0);
+  const body = document.getElementById('summary-modal-body');
+
+  if (activeRecipes.length === 0) {
+    body.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--muted);font-size:14px;letter-spacing:1px;">Ninguna receta seleccionada.<br>Asigna una cantidad (>0) a las recetas que necesitas.</div>`;
+    document.getElementById('summary-grand-total').textContent = '$0';
+    document.getElementById('summary-overlay').classList.add('open');
+    return;
+  }
+
+  // Aggregate ingredients across all active recipes
+  const ingrMap = {};  // { name: totalQty }
+  let grandTotal = 0;
+
+  activeRecipes.forEach(r => {
+    const q = getQty(r.id);
+    r.ingredients.forEach(i => {
+      const total = i.qty * q;
+      ingrMap[i.name] = (ingrMap[i.name] || 0) + total;
+    });
+  });
+
+  Object.values(ingrMap).forEach(qty => { grandTotal += qty * 2; });
+
+  // Per-recipe breakdown
+  let html = '';
+  activeRecipes.forEach(r => {
+    const q = getQty(r.id);
+    let recCost = 0;
+    const ingrLines = r.ingredients.map(i => {
+      const tot = i.qty * q;
+      const cost = tot * 2;
+      recCost += cost;
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:rgba(0,40,100,0.2);border-radius:7px;margin-top:4px;">
+        <span style="font-size:13px;color:var(--text);">${i.name}</span>
+        <span style="display:flex;gap:8px;align-items:center;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--accent);">${tot}</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:#4dffb0;">$${cost}</span>
+        </span>
+      </div>`;
+    }).join('');
+    html += `<div style="background:rgba(0,30,70,0.5);border:1px solid rgba(0,120,255,0.2);border-radius:12px;padding:12px 14px;margin-bottom:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:700;font-size:14px;color:var(--flash);">${getIconFor(r)} ${r.name}</span>
+        <span style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);">×${q} tandas</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#4dffb0;">$${recCost}</span>
+        </span>
+      </div>
+      ${ingrLines}
+    </div>`;
+  });
+
+  // Aggregated ingredients section
+  html += `<div style="background:rgba(0,50,30,0.25);border:1px solid rgba(0,200,100,0.2);border-radius:12px;padding:12px 14px;margin-top:4px;">
+    <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;">🧺 Total de ingredientes a comprar</div>
+    ${Object.entries(ingrMap).map(([name, qty]) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(0,60,30,0.3);border-radius:8px;margin-top:4px;">
+        <span style="font-size:14px;color:var(--text);font-weight:600;">${name}</span>
+        <span style="display:flex;gap:8px;align-items:center;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--flash);">${qty}</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:#4dffb0;">$${qty*2}</span>
+        </span>
+      </div>
+    `).join('')}
+  </div>`;
+
+  body.innerHTML = html;
+  document.getElementById('summary-grand-total').textContent = '$' + grandTotal;
+  document.getElementById('summary-overlay').classList.add('open');
+}
+
+function closeSummary() { document.getElementById('summary-overlay').classList.remove('open'); }
+function handleSummaryOverlayClick(e) {
+  if (e.target === document.getElementById('summary-overlay')) closeSummary();
+}
+
+/* ── RECIPE MODAL ── */
+let ingrCount = 0;
+
+function openModal() {
+  ingrCount = 0;
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-icon').value = '';
+  document.getElementById('f-output').value = '10';
+  document.getElementById('f-tab').value = currentTab;
+  document.getElementById('ingr-editor').innerHTML = '';
+  addIngrRow(); addIngrRow();
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function addIngrRow(name='', qty_=10) {
+  ingrCount++;
+  const id = 'ingr-' + ingrCount;
+  const row = document.createElement('div');
+  row.className = 'ingr-row'; row.id = id;
+  row.innerHTML = `
+    <input type="text" placeholder="Nombre ingrediente" value="${name}" />
+    <input type="number" placeholder="Cant." value="${qty_}" min="1" max="9999" />
+    <button class="ingr-remove" onclick="removeIngrRow('${id}')">×</button>`;
+  document.getElementById('ingr-editor').appendChild(row);
+}
+
+function removeIngrRow(id) { const el = document.getElementById(id); if (el) el.remove(); }
+
+function saveRecipe() {
+  const name   = document.getElementById('f-name').value.trim();
+  const icon   = document.getElementById('f-icon').value.trim() || '🍴';
+  const tab    = document.getElementById('f-tab').value;
+  const output = parseInt(document.getElementById('f-output').value) || 10;
+  if (!name) { document.getElementById('f-name').focus(); return; }
+  const ingredients = [];
+  document.querySelectorAll('#ingr-editor .ingr-row').forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const iName = inputs[0].value.trim();
+    const iQty  = parseInt(inputs[1].value) || 10;
+    if (iName) ingredients.push({ name: iName, qty: iQty });
+  });
+  if (!ingredients.length) return;
+  custom[tab].push({ id: 'custom-' + Date.now(), name, icon, ingredients, output });
+  saveCustom(custom);
+  closeModal();
+  if (currentTab !== tab) switchTab(tab); else renderRecipes();
+}
+
+renderRecipes();
+updateSummaryBadge();
+</script>
+</body>
+</html>
